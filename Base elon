@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+/**
+ * @title TheFirstElon
+ * @dev An RWA-themed meme token for the Base L2 ecosystem.
+ */
+contract BaseElon is ERC20, Ownable {
+    uint256 public constant TOTAL_SUPPLY = 69_420_000_000 * 10**18;
+
+    constructor() ERC20("Base Elon RWA", "ELONRWA") Ownable(msg.sender) {
+        // Minting the total supply to the deployer for liquidity pairing
+        _mint(msg.sender, TOTAL_SUPPLY);
+    }
+
+    /**
+     * @notice Renounce ownership to ensure the community holds the power.
+     * This is a critical step for "Elon" themed tokens on Base.
+     */
+    function finalizeProject() external onlyOwner {
+        renounceOwnership();
+    }
+}
